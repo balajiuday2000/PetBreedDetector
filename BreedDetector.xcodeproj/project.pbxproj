@@ -195,6 +195,9 @@
 			);
 			mainGroup = 2967C1323075323E007B844A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2967C30630D07CEA007B844A /* XCLocalSwiftPackageReference "Packages/BreedDetection" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2967C13C3075323E007B844A /* Products */;
 			projectDirPath = "";
@@ -578,6 +581,13 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2967C30630D07CEA007B844A /* XCLocalSwiftPackageReference "Packages/BreedDetection" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/BreedDetection;
+		};
+/* End XCLocalSwiftPackageReference section */
 	};
 	rootObject = 2967C1333075323E007B844A /* Project object */;
 }
