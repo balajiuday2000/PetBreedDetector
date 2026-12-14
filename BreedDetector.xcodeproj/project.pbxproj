@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2967C31530D09EA9007B844A /* BreedDetection in Frameworks */ = {isa = PBXBuildFile; productRef = 2967C31430D09EA9007B844A /* BreedDetection */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		2967C14930753241007B844A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2967C31530D09EA9007B844A /* BreedDetection in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +83,7 @@
 				2967C13D3075323E007B844A /* BreedDetector */,
 				2967C14B30753241007B844A /* BreedDetectorTests */,
 				2967C15530753241007B844A /* BreedDetectorUITests */,
+				2967C31330D09EA9007B844A /* Frameworks */,
 				2967C13C3075323E007B844A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -90,6 +96,13 @@
 				2967C15230753241007B844A /* BreedDetectorUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		2967C31330D09EA9007B844A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -112,6 +125,7 @@
 			);
 			name = BreedDetector;
 			packageProductDependencies = (
+				2967C31430D09EA9007B844A /* BreedDetection */,
 			);
 			productName = BreedDetector;
 			productReference = 2967C13B3075323E007B844A /* BreedDetector.app */;
@@ -588,6 +602,14 @@
 			relativePath = Packages/BreedDetection;
 		};
 /* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2967C31430D09EA9007B844A /* BreedDetection */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2967C30630D07CEA007B844A /* XCLocalSwiftPackageReference "Packages/BreedDetection" */;
+			productName = BreedDetection;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2967C1333075323E007B844A /* Project object */;
 }
