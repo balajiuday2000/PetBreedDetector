@@ -5,6 +5,7 @@
 //  Created by Balaji Udayakumar on 12/14/26.
 //
 
+import PetCore
 import PhotosUI
 import SwiftUI
 
@@ -13,8 +14,12 @@ public struct BreedScannerView: View {
     @State private var showCamera: Bool = false
     @State private var pickerItem: PhotosPickerItem?
     @State private var selectedBreed: BreedPrediction?
+    
+    private var onSave: ((IdentifiedPet) -> Void)?
 
-    public init() {}
+    public init(onSave: ((IdentifiedPet) -> Void)? = nil) {
+        self.onSave = onSave
+    }
     
     private var isCameraAvailable: Bool {
         UIImagePickerController.isSourceTypeAvailable(.camera)
@@ -86,22 +91,29 @@ public struct BreedScannerView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 ForEach(result.predictions) { prediction in
-                    Button {
-                        selectedBreed = prediction
-                    } label: {
-                        HStack {
-                            Text(prediction.breed)
-                                .font(.headline)
-                            Spacer()
-                            Text(prediction.confidence, format: .percent.precision(.fractionLength(0)))
-                                .foregroundStyle(.secondary)
-                            Image(systemName: "chevron.right")
-                                .foregroundStyle(.tertiary)
+                    HStack(spacing: 8) {
+                        Button {
+                            selectedBreed = prediction
+                        } label: {
+                            HStack {
+                                Text(prediction.breed)
+                                    .font(.headline)
+                                Spacer()
+                                Text(prediction.confidence, format: .percent.precision(.fractionLength(0)))
+                                    .foregroundStyle(.secondary)
+                                Image(systemName: "chevron.right")
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .padding()
+                            .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
                         }
-                        .padding()
-                        .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+                        .buttonStyle(.plain)
+
+                        if let onSave {
+                            saveButton(for: prediction)
+                        }
+                        
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
@@ -127,6 +139,22 @@ public struct BreedScannerView: View {
         .controlSize(.large)
         .padding()
         .background(.bar)
+    }
+    
+    private func saveButton(for prediction: BreedPrediction) -> some View {
+        let isSaved = viewModel.savedPredictionID == prediction.id
+        return Button {
+            viewModel.savedPredictionID = prediction.id
+            Task {
+                if let pet = await viewModel.identifiedPet(for: prediction) {
+                    onSave?(pet)
+                }
+            }
+        } label: {
+            Image(systemName: isSaved ? "checkmark.circle.fill" : "plus.circle")
+                .font(.title2)
+        }
+        .disabled(viewModel.savedPredictionID != nil)
     }
 }
 
