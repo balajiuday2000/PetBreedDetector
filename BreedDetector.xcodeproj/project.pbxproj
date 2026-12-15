@@ -212,6 +212,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				2967C30630D07CEA007B844A /* XCLocalSwiftPackageReference "Packages/BreedDetection" */,
+				2967C37130D19C34007B844A /* XCLocalSwiftPackageReference "Packages/PetCore" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2967C13C3075323E007B844A /* Products */;
@@ -605,6 +606,10 @@
 		2967C30630D07CEA007B844A /* XCLocalSwiftPackageReference "Packages/BreedDetection" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/BreedDetection;
+		};
+		2967C37130D19C34007B844A /* XCLocalSwiftPackageReference "Packages/PetCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/PetCore;
 		};
 /* End XCLocalSwiftPackageReference section */
 
