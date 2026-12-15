@@ -29,7 +29,7 @@ public struct BreedScannerView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Pet Breed")
+            .navigationTitle(String(localized: "Pet Breed", bundle: .module))
             .safeAreaInset(edge: .bottom) { buttons }
             .fullScreenCover(isPresented: $showCamera) {
                 CameraPickerController { image in
@@ -63,9 +63,9 @@ public struct BreedScannerView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
         } else {
             ContentUnavailableView(
-                "Spot a pet",
+                String(localized: "Spot a pet", bundle: .module),
                 systemImage: "pawprint.fill",
-                description: Text("Take a photo of a dog or cat to find out its breed.")
+                description: Text("Take a photo of a dog or cat to find out its breed.", bundle: .module)
             )
         }
     }
@@ -76,13 +76,13 @@ public struct BreedScannerView: View {
         case .idle:
             EmptyView()
         case .analyzing:
-            ProgressView("Identifying breed…")
+            ProgressView(String(localized: "Identifying breed…", bundle: .module))
         case .failure(let message):
             Label(message, systemImage: "exclamationmark.triangle")
                 .foregroundStyle(.secondary)
         case .success(let result):
             VStack(alignment: .leading, spacing: 8) {
-                Text("\(result.species.rawValue) detected. Tap a breed to learn more.")
+                Text("\(result.species.displayName) detected. Tap a breed to learn more.", bundle: .module)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 ForEach(result.predictions) { prediction in
@@ -112,14 +112,14 @@ public struct BreedScannerView: View {
             Button {
                 showCamera = true
             } label: {
-                Label("Take Photo", systemImage: "camera.fill")
+                Label(String(localized: "Take Photo", bundle: .module), systemImage: "camera.fill")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .disabled(!isCameraAvailable)
 
             PhotosPicker(selection: $pickerItem, matching: .images) {
-                Label("Library", systemImage: "photo.on.rectangle")
+                Label(String(localized: "Library", bundle: .module), systemImage: "photo.on.rectangle")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)

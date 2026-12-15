@@ -14,9 +14,9 @@ enum ClassifierError: LocalizedError {
     
     var errorDescription: String? {
         switch self {
-        case .modelNotLoaded: "Something went wrong. Please try again later"
-        case .badImage: "The image couldn't be read. Please retry."
-        case .noPetFound: "No pet found in the image. Please retry."
+        case .modelNotLoaded: String(localized:"Something went wrong. Please try again later", bundle: .module)
+        case .badImage: String(localized:"The image couldn't be read. Please retry.", bundle: .module)
+        case .noPetFound: String(localized:"No pet found in the image. Please retry.", bundle: .module)
         }
     }
 }

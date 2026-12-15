@@ -32,14 +32,17 @@ struct BreedDetailSheet: View {
                     BreedWebView(url: url)
                         .ignoresSafeArea(edges: .bottom)
                 } else {
-                    ContentUnavailableView("No details available", systemImage: "wifi.slash")
+                    ContentUnavailableView(
+                        String(localized: "No details available", bundle: .module),
+                        systemImage: "wifi.slash"
+                    )
                 }
             }
             .navigationTitle(breed.breed)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(String(localized: "Done", bundle: .module)) { dismiss() }
                 }
             }
         }

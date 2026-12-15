@@ -7,9 +7,16 @@
 
 import Foundation
 
-enum Species: String, Sendable {
-    case cat = "Cat"
-    case dog = "Dog"
+enum Species: Sendable {
+    case cat
+    case dog
+    
+    var displayName: String {
+        switch self {
+        case .cat: String(localized: "Cat", bundle: .module)
+        case .dog: String(localized: "Dog", bundle: .module)
+        }
+    }
 }
 
 struct BreedPrediction: Identifiable, Sendable {
