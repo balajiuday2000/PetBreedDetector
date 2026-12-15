@@ -1,4 +1,4 @@
-# BreedDetector
+# PawSpot
 
 An iOS app that identifies the breed of dogs and cats you spot out and about. Take a photo, see the most likely breeds with their confidence, read about a breed on Wikipedia and keep a log of your sightings on a map.
 
