@@ -6,13 +6,25 @@
 //
 
 import BreedDetection
+import Sightings
 import SwiftUI
 
 @main
 struct BreedDetectorApp: App {
+    @State private var store: SightingStore = SightingStore()
+
     var body: some Scene {
         WindowGroup {
-            BreedScannerView()
+            TabView {
+                Tab("Scan", systemImage: "camera.viewfinder") {
+                    BreedScannerView { pet in
+                        Task { await store.add(pet) }
+                    }
+                }
+                Tab("Sightings", systemImage: "map") {
+                    SightingsView(store: store)
+                }
+            }
         }
     }
 }

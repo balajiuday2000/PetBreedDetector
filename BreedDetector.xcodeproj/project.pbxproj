@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2967C31530D09EA9007B844A /* BreedDetection in Frameworks */ = {isa = PBXBuildFile; productRef = 2967C31430D09EA9007B844A /* BreedDetection */; };
+		2967C37530D1EDEC007B844A /* Sightings in Frameworks */ = {isa = PBXBuildFile; productRef = 2967C37430D1EDEC007B844A /* Sightings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,6 +58,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2967C31530D09EA9007B844A /* BreedDetection in Frameworks */,
+				2967C37530D1EDEC007B844A /* Sightings in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,6 +128,7 @@
 			name = BreedDetector;
 			packageProductDependencies = (
 				2967C31430D09EA9007B844A /* BreedDetection */,
+				2967C37430D1EDEC007B844A /* Sightings */,
 			);
 			productName = BreedDetector;
 			productReference = 2967C13B3075323E007B844A /* BreedDetector.app */;
@@ -423,6 +426,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos of pets to identify their breed.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location is saved with each sighting so you can see it on the map.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -456,6 +460,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos of pets to identify their breed.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location is saved with each sighting so you can see it on the map.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -623,6 +628,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2967C30630D07CEA007B844A /* XCLocalSwiftPackageReference "Packages/BreedDetection" */;
 			productName = BreedDetection;
+		};
+		2967C37430D1EDEC007B844A /* Sightings */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2967C37330D1A758007B844A /* XCLocalSwiftPackageReference "Packages/Sightings" */;
+			productName = Sightings;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -27,7 +27,8 @@ public final class SightingStore {
         let sighting = Sighting(pet: pet)
         context.insert(sighting)
         
-        if let location = await LocationFinder.currentLocation() {
+        if let location = await LocationFinder.currentLocation(),
+           !sighting.isDeleted, sighting.modelContext != nil {
             sighting.latitude = location.latitude
             sighting.longitude = location.longitude
         }
