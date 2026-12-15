@@ -8,7 +8,7 @@
 import SwiftUI
 import WebKit
 
-struct BreedWebView: UIViewRepresentable {
+fileprivate struct BreedWebView: UIViewRepresentable {
     let url: URL
 
     func makeUIView(context: Context) -> some UIView {

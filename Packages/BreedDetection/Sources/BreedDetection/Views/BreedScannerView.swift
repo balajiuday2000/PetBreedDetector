@@ -5,13 +5,128 @@
 //  Created by Balaji Udayakumar on 12/14/26.
 //
 
+import PhotosUI
 import SwiftUI
 
 public struct BreedScannerView: View {
+    @State private var viewModel: BreedScannerViewModel = BreedScannerViewModel()
+    @State private var showCamera: Bool = false
+    @State private var pickerItem: PhotosPickerItem?
+    @State private var selectedBreed: BreedPrediction?
+
     public init() {}
+    
+    private var isCameraAvailable: Bool {
+        UIImagePickerController.isSourceTypeAvailable(.camera)
+    }
 
     public var body: some View {
-        Text("Hello, world!")
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
+                    photos
+                    results
+                }
+                .padding()
+            }
+            .navigationTitle("Pet Breed")
+            .safeAreaInset(edge: .bottom) { buttons }
+            .fullScreenCover(isPresented: $showCamera) {
+                CameraPickerController { image in
+                    Task { await viewModel.analyze(image) }
+                }
+                .ignoresSafeArea()
+            }
+            .sheet(item: $selectedBreed) { breed in
+                BreedDetailSheet(breed: breed)
+            }
+            .onChange(of: pickerItem) { _, item in
+                guard let item else { return }
+                Task {
+                    if let data = try? await item.loadTransferable(type: Data.self),
+                    let image = UIImage(data: data) {
+                        await viewModel.analyze(image)
+                    }
+                    pickerItem = nil
+                }
+            }
+        }
+    }
+    
+    @ViewBuilder
+    private var photos: some View {
+        if let image = viewModel.image {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .frame(maxHeight: 360)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+        } else {
+            ContentUnavailableView(
+                "Spot a pet",
+                systemImage: "pawprint.fill",
+                description: Text("Take a photo of a dog or cat to find out its breed.")
+            )
+        }
+    }
+    
+    @ViewBuilder
+    private var results: some View {
+        switch viewModel.state {
+        case .idle:
+            EmptyView()
+        case .analyzing:
+            ProgressView("Identifying breed…")
+        case .failure(let message):
+            Label(message, systemImage: "exclamationmark.triangle")
+                .foregroundStyle(.secondary)
+        case .success(let result):
+            VStack(alignment: .leading, spacing: 8) {
+                Text("\(result.species.rawValue) detected. Tap a breed to learn more.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                ForEach(result.predictions) { prediction in
+                    Button {
+                        selectedBreed = prediction
+                    } label: {
+                        HStack {
+                            Text(prediction.breed)
+                                .font(.headline)
+                            Spacer()
+                            Text(prediction.confidence, format: .percent.precision(.fractionLength(0)))
+                                .foregroundStyle(.secondary)
+                            Image(systemName: "chevron.right")
+                                .foregroundStyle(.tertiary)
+                        }
+                        .padding()
+                        .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+    
+    private var buttons: some View {
+        HStack(spacing: 12) {
+            Button {
+                showCamera = true
+            } label: {
+                Label("Take Photo", systemImage: "camera.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(!isCameraAvailable)
+
+            PhotosPicker(selection: $pickerItem, matching: .images) {
+                Label("Library", systemImage: "photo.on.rectangle")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+        }
+        .controlSize(.large)
+        .padding()
+        .background(.bar)
     }
 }
 
