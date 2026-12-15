@@ -52,7 +52,7 @@ public struct BreedScannerView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var photos: some View {
         if let image = viewModel.image {
@@ -69,7 +69,7 @@ public struct BreedScannerView: View {
             )
         }
     }
-    
+
     @ViewBuilder
     private var results: some View {
         switch viewModel.state {
