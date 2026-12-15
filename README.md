@@ -4,6 +4,17 @@ An iOS app that identifies the breed of dogs and cats you spot out and about. Ta
 
 Breed identification runs entirely on the device with Core ML and Vision.
 
+| Scanning | Sighting |
+|----------|----------|
+| <img width="120" height="200" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-15 at 18 00 21" src="https://github.com/user-attachments/assets/14867637-36e1-40a2-87d0-ff56c9325d9b" /> <img width="120" height="200" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-15 at 18 00 26" src="https://github.com/user-attachments/assets/dc0596d4-83e9-4740-967c-64f7588559a1" /> <img width="120" height="200" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-15 at 18 03 35" src="https://github.com/user-attachments/assets/0352b524-63ff-4c78-9c42-7de7ae5e2a55" /> <img width="120" height="200" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-15 at 18 03 44" src="https://github.com/user-attachments/assets/313a9271-216c-4cd6-b72a-2778f129a704" /> | <img width="120" height="200" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-15 at 18 03 54" src="https://github.com/user-attachments/assets/26bb77b5-6577-4201-9035-29d80350ba42" /> <img width="120" height="200" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-15 at 18 04 05" src="https://github.com/user-attachments/assets/8a4e309f-daf1-4f48-b694-a23b37d20159" /> <img width="120" height="200" alt="Simulator Screenshot - iPhone 17 Pro - 2026-12-15 at 18 04 33" src="https://github.com/user-attachments/assets/e1053d1d-35c7-44be-bc2a-5823796ac1cc" /> |
+
+
+
+
+
+
+
+
 ## Features
 
 - **Identify breeds** from the camera or the photo library. Vision finds the pet in the photo and a Core ML model classifies just that region, showing the top three breeds.
