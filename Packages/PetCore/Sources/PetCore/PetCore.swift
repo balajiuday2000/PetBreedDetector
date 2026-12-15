@@ -1,3 +1,10 @@
+//
+//  PetCore.swift
+//  PetCore
+//
+//  Created by Balaji Udayakumar on 12/15/26.
+//
+
 import Foundation
 
 public struct IdentifiedPet: Sendable {
