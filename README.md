@@ -63,7 +63,7 @@ BreedDetector/
     ├── Sightings/
     │   ├── Package.swift
     │   ├── Sources/Sightings/
-    │   └── SightingsDemo/           Demo project
+    │   └── SightingsDemo/           Standalone Demo app
     └── PetCore/
         ├── Package.swift
         └── Sources/PetCore/
