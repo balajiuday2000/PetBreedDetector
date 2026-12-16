@@ -21,6 +21,7 @@ Breed identification runs entirely on the device with Core ML and Vision.
 - **Breed details** in an in-app web view, opened from any result.
 - **Sightings log** of the pets you save, with photo, date and location, shown as a list or as pins on a map.
 - **Localized** in English and Spanish.
+- **Sightings demo app** that runs the Sightings feature on its own with sample data, for developing / previewing the list and map without the scanner.
 
 ## Requirements
 
@@ -44,13 +45,13 @@ BreedDetector (app shell: tabs, permissions, wiring)
 | **Sightings** | Storing sightings with SwiftData, capturing location, list and map screens | `SightingsStore`, `SightingsView(store:)` |
 | **PetCore** | Types shared between features | `IdentifiedPet` |
 
-Features communicate through the app shell. The scanner reports a saved pet through a closure and the shell forwards it to the sightings store. 
-`BreedDetection` doesn't know `Sightings` exists and `Sightings` doesn't know where pets come from. Either can be replaced, or run on its own, without changing the other.
+Features communicate through the app shell. The scanner reports a saved pet through a closure and the shell forwards it to the sightings store. `BreedDetection` doesn't know `Sightings` exists and `Sightings` doesn't know where pets come from. Either can be replaced, or run on its own, without changing the other.
 
 ## Project structure
 
 ```
 BreedDetector/
+├── BreedDetector.xcworkspace
 ├── BreedDetector.xcodeproj
 ├── BreedDetector/                   App shell
 │   ├── BreedDetectorApp.swift
@@ -61,7 +62,8 @@ BreedDetector/
     │   └── Sources/BreedDetection/
     ├── Sightings/
     │   ├── Package.swift
-    │   └── Sources/Sightings/
+    │   ├── Sources/Sightings/
+    │   └── SightingsDemo/           Demo project
     └── PetCore/
         ├── Package.swift
         └── Sources/PetCore/
