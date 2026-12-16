@@ -2,6 +2,9 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:Packages/Sightings/SightingsDemo/SightingsDemo.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:BreedDetector.xcodeproj">
    </FileRef>
 </Workspace>
