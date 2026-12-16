@@ -11,32 +11,28 @@ import PetCore
 import UIKit
 
 extension SightingStore {
-    /// An in-memory store with sample sightings, for previews.
+    private typealias Sample = (breed: String, latitude: Double, longitude: Double, photo: Data)
+
     public static let mockSightingStore: SightingStore = {
         let store = SightingStore(inMemory: true)
         let context = store.container.mainContext
-        let samples: [(breed: String, latitude: Double, longitude: Double, color: UIColor)] = [
-            ("Beagle", 40.7829, -73.9654, .systemOrange),
-            ("Pug", 40.7484, -73.9857, .systemBrown),
-            ("Siamese", 40.6782, -73.9442, .systemTeal),
-        ]
-        for (index, sample) in samples.enumerated() {
-            let pet = IdentifiedPet(breed: sample.breed, confidence: 0.9, photo: samplePhoto(sample.color))
+
+        for (index, sample) in getSamples().enumerated() {
             context.insert(Sighting(
-                pet: pet,
+                pet: IdentifiedPet(breed: sample.breed, confidence: 0.9, photo: sample.photo),
                 date: .now.addingTimeInterval(Double(-index) * 3600),
                 location: CLLocationCoordinate2D(latitude: sample.latitude, longitude: sample.longitude)
             ))
         }
         return store
     }()
-
-    /// A plain coloured square, standing in for a real photo.
-    private static func samplePhoto(_ color: UIColor) -> Data {
-        UIGraphicsImageRenderer(size: CGSize(width: 400, height: 400)).jpegData(withCompressionQuality: 0.8) { context in
-            color.setFill()
-            context.fill(CGRect(x: 0, y: 0, width: 400, height: 400))
-        }
+    
+    private static func getSamples() -> [Sample] {
+        [
+            ("Beagle", 40.7829, -73.9654, UIImage(named: "beagle")!.jpegData(compressionQuality: 0.8)!),
+            ("Pug", 40.7484, -73.9857, UIImage(named: "pug")!.jpegData(compressionQuality: 0.8)!),
+            ("Siamese", 40.6782, -73.9442, UIImage(named: "siamese")!.jpegData(compressionQuality: 0.8)!),
+        ]
     }
 }
 #endif
